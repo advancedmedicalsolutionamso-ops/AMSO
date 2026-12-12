@@ -124,9 +124,11 @@ th,td{border:1px solid var(--bd);padding:7px;text-align:center}th{background:var
 <link rel="icon" href="icon-192.png">
 <script>
 /* ===== جسر الاتصال بـ Google Apps Script (بديل google.script.run خارج جوجل) ===== */
+/* 👇👇 الصق رابط /exec بين علامتي التنصيص في السطر التالي 👇👇 */
+var API_URL="https://script.google.com/macros/s/AKfycbyvMtTCVQmZnjtHnKZEDHpdWmZzn_FEzhFro7moIThRJ19hQGDYT_T_I_li4VvyAqUj/exec";
 (function(){
   var KEY="amso_api";
-  function get(){try{return localStorage.getItem(KEY)||""}catch(e){return window.__api||""}}
+  function get(){if(API_URL.trim())return API_URL.trim();try{return localStorage.getItem(KEY)||""}catch(e){return window.__api||""}}
   function set(v){window.__api=v;try{localStorage.setItem(KEY,v)}catch(e){}}
   function ask(){var v=prompt("الصق رابط تطبيق الويب من Apps Script (ينتهي بـ /exec)",get());if(v===null)return get();v=v.trim();
     if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(v)){alert("الرابط غير صحيح: يجب أن يبدأ بـ https://script.google.com وينتهي بـ /exec");return get()}set(v);return v}
